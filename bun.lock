@@ -214,7 +214,7 @@
 
     "@tsconfig/node16": ["@tsconfig/node16@1.0.4", "", {}, "sha512-vxhUy4J8lyeyinH7Azl1pdd43GJhZH/tP2weN8TntQblOY+A0XbT8DJk1/oCPuOOyg/Ja757rG0CgHcWC8OfMA=="],
 
-    "@typeflowjs/lint-config": ["@typeflowjs/lint-config@github:typeflow/lint-config#7a7eac2", { "peerDependencies": { "oxfmt": "^0.61.0", "oxlint": "^1.76.0" } }, "typeflow-lint-config-7a7eac2", "sha512-jDzhbi6qGYaf+y0WAtcqbMuCAX1czcODTZ39JhIf0vDFGCiZUKHoJy9V75EgjMa3t7X0VM3qlDP8tU1GkdEIAQ=="],
+    "@typeflowjs/lint-config": ["@typeflowjs/lint-config@github:typeflow/lint-config#9637b44", { "peerDependencies": { "oxfmt": "^0.61.0", "oxlint": "^1.76.0" } }, "typeflow-lint-config-9637b44", "sha512-ICu7IPfRvNaDD45CXUOz5CoKjGbP0FURKAEVxbR1K/QUO0OTioTc5SJgmdoOv5g+B0NxYb3vclFHKP2C/ZuogQ=="],
 
     "@types/estree": ["@types/estree@1.0.9", "", {}, "sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg=="],
 
