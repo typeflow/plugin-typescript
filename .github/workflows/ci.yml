@@ -18,3 +18,14 @@ jobs:
       - # builds the plugin, then verifies its three hooks (node esm import,
         # node cjs require, bun import) against real processes
         run: bun run test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run format:check
