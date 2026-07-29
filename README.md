@@ -93,6 +93,8 @@ bun run test   # builds, then verifies the full matrix against real
                # `bun scripts/build.ts` first
 ```
 
-Like the other `apps/*` packages, `typeflowjs` is deliberately not a
-declared dependency here (see `scripts/link-local-deps.ts` at the repo root);
-consumers get it as a peer at publish time.
+`typeflowjs` is a `peerDependency` (also a `devDependency`, for local
+build/test) rather than a regular dependency: this package's hooks compile
+`.typeflow` files in the consumer's own process at import time, so it should
+use whichever `typeflowjs` version the consumer's project already has
+installed rather than pulling in a second copy of the compiler.
