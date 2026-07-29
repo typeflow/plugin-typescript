@@ -13,8 +13,8 @@
  *   8. tsx (composed hooks: ours + tsx's, one node invocation)
  *   9. ts-node CJS (-r ts-node/register + our --import, own tsconfig)
  *
- * Needs the repo root built first (`bun scripts/build.ts` at the root):
- * under Node the generated modules resolve typeflowjs/runtime to dist/.
+ * Needs typeflowjs installed (`bun install`): under Node the generated
+ * modules resolve typeflowjs/runtime to node_modules/typeflowjs/dist/.
  * Run with: bun run test (builds this package, then runs this).
  */
 import { compile, createTypeScriptResolver, emitDts } from 'typeflowjs';
@@ -25,15 +25,16 @@ import { join } from 'node:path';
 import typeflow from '../src/vite';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const repoRoot = join(root, '..', '..');
 const fixtures = join(root, 'test', 'fixtures');
 const tsApp = join(root, 'test', 'ts-app');
 const viteApp = join(root, 'test', 'vite-app');
 
-if (!existsSync(join(repoRoot, 'dist', 'runtime', 'index.js'))) {
-  console.error(
-    '✖ repo root dist/ missing — run `bun scripts/build.ts` at the repo root first',
-  );
+if (
+  !existsSync(
+    join(root, 'node_modules', 'typeflowjs', 'dist', 'runtime', 'index.js'),
+  )
+) {
+  console.error('✖ typeflowjs not installed — run `bun install` first');
   process.exit(1);
 }
 
